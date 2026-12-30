@@ -16,8 +16,8 @@ The ocean surface uses moving normal maps at four scales, Fresnel reflections, s
 Use the environment described in [the map data notes](README.md). From the project directory, run the following commands to regenerate the additional environmental data.
 
 ```sh
-/tmp/skybreak-geo/bin/python tools/build_bay.py /tmp/skybreak-sources --download
-/tmp/skybreak-geo/bin/python tools/build_trees.py /tmp/skybreak-sources --download
+/tmp/omni-man-geo/bin/python tools/build_bay.py /tmp/omni-man-sources --download
+/tmp/omni-man-geo/bin/python tools/build_trees.py /tmp/omni-man-sources --download
 ```
 
 Build the footprint and street datasets before regenerating tree positions. These scripts write `src/bayHeights.json` and `src/sfTrees.json`. Omit `--download` when the source cache already contains `sfTrees.csv` and the Terrarium grids named `bay_11_X_Y.png`. No live requests are needed to play.

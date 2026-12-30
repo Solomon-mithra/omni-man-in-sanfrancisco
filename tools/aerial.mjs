@@ -10,7 +10,7 @@ for(let j=0;j<2;j++)await Promise.all([0,1].map(async i=>{
   const bbox=[west,south,west+bounds[0],south+bounds[1]].map(n=>n.toFixed(10)).join(',')
   const remote=new URL(url)
   remote.search=new URLSearchParams({bbox,bboxSR:4326,imageSR:4326,size:'2880,2880',format:'jpg',compressionQuality:87,adjustAspectRatio:false,f:'image'})
-  const tmp=process.env.TMPDIR+'/skybreak-tile'+j+i+'.jpg'
+  const tmp=process.env.TMPDIR+'/omni-man-tile'+j+i+'.jpg'
   await promisify(execFile)('curl',['-fsSL','--max-time','110','--retry','2',String(remote),'-o',tmp])
   const bytes=await readFile(tmp)
   if(bytes[0]!==255||bytes[1]!==216)throw Error('Unexpected response: '+bytes.subarray(0,190))

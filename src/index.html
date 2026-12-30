@@ -1,21 +1,43 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Fly as Omni-Man through San Francisco. Break through office towers, ram traffic and tear through the Golden Gate Bridge in this WebGL game.">
-<title>Omni-Man · San Francisco</title>
+<title>Omni-Man in San Francisco</title>
+<meta name="description" content="Play Omni-Man in San Francisco, a free 3D browser game. Fly over the bay, smash through office towers and tear through the Golden Gate Bridge.">
+<link rel="canonical" href="https://solomon-mithra.github.io/omni-man-in-sanfrancisco/">
+<meta name="theme-color" content="#102641">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Omni-Man in San Francisco">
+<meta property="og:description" content="Fly over the bay, smash through office towers and tear through the Golden Gate Bridge in this free 3D browser game.">
+<meta property="og:url" content="https://solomon-mithra.github.io/omni-man-in-sanfrancisco/">
+<meta property="og:image" content="https://solomon-mithra.github.io/omni-man-in-sanfrancisco/media/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Omni-Man overlooking the Bay Bridge and the San Francisco skyline at sunset.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Omni-Man in San Francisco",
+  "url": "https://solomon-mithra.github.io/omni-man-in-sanfrancisco/",
+  "image": "https://solomon-mithra.github.io/omni-man-in-sanfrancisco/media/cover.jpg",
+  "description": "Fly as Omni-Man through a destructible 3D model of San Francisco. Break through buildings, ram vehicles and unleash shockwaves.",
+  "gamePlatform": "Web browser",
+  "playMode": "https://schema.org/SinglePlayer",
+  "isAccessibleForFree": true,
+  "inLanguage": "en"
+}
+</script>
 <style>
   body.loading{background:#102641}
-  body.loading>*{visibility:hidden}
-  #loading{display:none}
-  body.loading #loading{display:block;visibility:visible;position:fixed;inset:0;margin:auto;width:46px;height:46px;border:4px solid #ffffff45;border-top-color:#ff2539;border-radius:50%}
-  @media(prefers-reduced-motion:no-preference){#loading{animation:spin .8s linear infinite}}
-  @keyframes spin{to{transform:rotate(1turn)}}
+  body.loading>*:not(#startScreen){visibility:hidden}
 </style>
+<noscript><style>#loading .progress{display:none}</style></noscript>
 </head><body class="loading">
-<div id="loading" role="status" aria-label="Loading San Francisco"></div>
 <main id="startScreen" aria-label="Start game">
   <div id="titleArt">
-    <h1 aria-label="Omni-Man in San Francisco">
+    <h1>
+      <span class="logoName">Omni-Man</span>
       <svg aria-hidden="true" viewBox="0 0 794 170" class="gameLogo">
         <defs>
           <linearGradient id="enamel" x1="0" y1="0" x2="0" y2="1">
@@ -39,8 +61,13 @@
           <use href="#letters" fill="url(#enamel)" stroke="#09192e" stroke-width="7" paint-order="stroke"/>
         </g>
       </svg>
-      <span class="gameLocation" aria-hidden="true">In San Francisco</span>
+      <span class="gameLocation">in San Francisco</span>
     </h1>
+    <div id="loading">
+      <p>Fly over the bay, smash through office towers and unleash shockwaves in this free 3D browser game.</p>
+      <span class="progress" role="status">Loading San Francisco</span>
+      <noscript>Enable JavaScript to play or <a href="https://solomon-mithra.github.io/omni-man-in-sanfrancisco/media/promo.mp4">watch the promo</a>.</noscript>
+    </div>
     <button id="startGame" type="button" aria-label="Play" disabled>
       <svg viewBox="0 0 24 28" aria-hidden="true"><path d="M1 1 23 14 1 27Z"/></svg>
       <span>Play</span>

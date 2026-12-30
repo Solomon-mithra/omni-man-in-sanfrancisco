@@ -15,9 +15,9 @@ The city uses a local projection centered on 37.77° N, 122.447° W. One game un
 Use a separate Python environment to keep the offline processing packages out of the Three.js build. From the project directory, run the following commands.
 
 ```sh
-uv venv --python 3.12 /tmp/skybreak-geo
-uv pip install --python /tmp/skybreak-geo/bin/python numpy==2.6.0 scipy==1.18.1 shapely==2.2.0 pillow==13.0.0 pyshp==3.2.0
-/tmp/skybreak-geo/bin/python tools/build_sf.py /tmp/skybreak-sources --download
+uv venv --python 3.12 /tmp/omni-man-geo
+uv pip install --python /tmp/omni-man-geo/bin/python numpy==2.6.0 scipy==1.18.1 shapely==2.2.0 pillow==13.0.0 pyshp==3.2.0
+/tmp/omni-man-geo/bin/python tools/build_sf.py /tmp/omni-man-sources --download
 ```
 
 Omit `--download` to work offline with a populated cache. Its inputs are `ROADS.zip`, `AREAWATER.zip`, `parks.json`, and the twelve Terrarium elevation grids named `X_Y.png` for X from 653 to 656 and Y from 1582 to 1584. The generator decodes the grids as numeric elevations. It writes a compact, little-endian base64 representation of the height field, park and shoreline paths, street centerlines, tram route, lots, and tree placements. Source updates can change the generated layout.

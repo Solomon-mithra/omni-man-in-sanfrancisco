@@ -1,11 +1,26 @@
 /* Opening shot. The live city fills the frame behind the lettering. */
 #startScreen{display:none}
-body.opening #startScreen{
+body:is(.opening,.loading) #startScreen{
   display:block;position:fixed;inset:0;z-index:4;isolation:isolate;overflow:hidden;
   background:radial-gradient(ellipse at 35% 38%,transparent 46%,rgba(3,15,38,.18) 90%,rgba(4,18,40,.32)),
     linear-gradient(270deg,rgba(4,23,47,.25),transparent 58%),
     linear-gradient(0deg,rgba(4,18,39,.49),transparent 31%);
 }
+.logoName{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Paint the title before the browser finishes receiving the city. */
+body.loading{background:#102641 url('../media/cover.jpg?inline') 24% center/cover no-repeat}
+.loading #startGame,#loading{display:none}
+.loading #loading{
+  display:block;max-width:40ch;color:white;text-align:center;
+  font:600 clamp(14px,1.4vw,19px)/1.4 system-ui,sans-serif;
+  padding:14px 18px;background:#081a30e6;border-top:4px solid #ff2539
+}
+#loading p{margin:0 0 10px}
+#loading a{color:inherit}
+.progress{display:flex;align-items:center;justify-content:center;font-size:.85em;gap:.6em}
+.progress::before{content:"";width:1em;height:1em;border:2px solid #ffffff45;border-top-color:#ff2539;border-radius:50%}
+@media(prefers-reduced-motion:no-preference){.progress::before{animation:spin .8s linear infinite}}
+@keyframes spin{to{transform:rotate(1turn)}}
 body.city header,body.opening #city,body.opening #wash,body.opening #impact{display:none}
 body.opening>canvas{filter:saturate(1.23) contrast(1.085);cursor:default}
 #titleArt{

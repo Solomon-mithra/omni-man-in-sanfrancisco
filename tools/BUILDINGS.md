@@ -30,7 +30,7 @@ The game uses original, breakable assemblies in `src/sfDetails.ts`. Their layout
 The offline generator needs Python 3.12, NumPy, Shapely and curl. The game needs none of these at runtime. In the project directory use the environment from [the map setup](README.md) and run the command below.
 
 ```sh
-/tmp/skybreak-geo/bin/python tools/build_buildings.py /tmp/skybreak-buildings --download
+/tmp/omni-man-geo/bin/python tools/build_buildings.py /tmp/omni-man-buildings --download
 ```
 
 Omit `--download` to reuse cached source GeoJSON. On a complete import the generator writes `src/sfBuildings.json`. A different database release may require revising the expected row count and inventory IDs.

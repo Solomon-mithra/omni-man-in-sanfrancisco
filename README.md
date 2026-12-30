@@ -1,8 +1,8 @@
-# Skybreak · San Francisco
+# Omni-Man in San Francisco
 
-**[Play in your browser](https://solomon-mithra.github.io/skybreak-flight/)** · [Watch the 20-second promo with sound](https://solomon-mithra.github.io/skybreak-flight/media/skybreak-promo.mp4) · [Download the offline game](https://github.com/Solomon-mithra/skybreak-flight/raw/refs/heads/main/index.html)
+**[Play in your browser](https://solomon-mithra.github.io/omni-man-in-sanfrancisco/)** · [Watch the 20-second promo with sound](https://solomon-mithra.github.io/omni-man-in-sanfrancisco/media/promo.mp4) · [Download the offline game](https://github.com/Solomon-mithra/omni-man-in-sanfrancisco/raw/refs/heads/main/index.html)
 
-[![Omni-Man flies over the bay, smashes through an office and brings down a tower. Click to watch the promo with sound.](media/preview.webp)](https://solomon-mithra.github.io/skybreak-flight/media/skybreak-promo.mp4)
+[![Omni-Man flies over the bay, smashes through an office and brings down a tower. Click to watch the promo with sound.](media/preview.webp)](https://solomon-mithra.github.io/omni-man-in-sanfrancisco/media/promo.mp4)
 
 Fly as Omni-Man across San Francisco. Pick a window to punch through an office, line up a tower charge, or dive into traffic on the Golden Gate Bridge. Damage stays in the city as you travel. Press **R** to restore it.
 
@@ -26,7 +26,7 @@ Flight wind follows your speed. Smashing through a building plays separate sound
 | 9 and 0 | Visit Pier 39 and Oracle Park |
 | R, H | Restore the city or hide the controls |
 
-To skip the title screen, open [downtown](https://solomon-mithra.github.io/skybreak-flight/?place=downtown), the [waterfront](https://solomon-mithra.github.io/skybreak-flight/?place=waterfront), [Pier 39](https://solomon-mithra.github.io/skybreak-flight/?place=pier-39) or [Oracle Park](https://solomon-mithra.github.io/skybreak-flight/?place=oracle-park) directly.
+To skip the title screen, open [downtown](https://solomon-mithra.github.io/omni-man-in-sanfrancisco/?place=downtown), the [waterfront](https://solomon-mithra.github.io/omni-man-in-sanfrancisco/?place=waterfront), [Pier 39](https://solomon-mithra.github.io/omni-man-in-sanfrancisco/?place=pier-39) or [Oracle Park](https://solomon-mithra.github.io/omni-man-in-sanfrancisco/?place=oracle-park) directly.
 
 One world unit represents 3.8 metres. Buildings keep their contours and courtyards at close range. Distant blocks use simpler shapes. The base building survey dates to 2010 with updates from the 2018 high-rise inventory. Some newer developments are missing. Façades, interiors behind glass, landmark details and transport are approximations. Vehicle routes loop. The scenery beyond the flight boundary is a backdrop.
 
@@ -42,7 +42,7 @@ This is a real-time game approximation. Floor support and crushing use simplifie
 
 ## Character views
 
-Use [Model](https://solomon-mithra.github.io/skybreak-flight/?view=body) → [Six views](https://solomon-mithra.github.io/skybreak-flight/?view=sides) for a static orthographic inspection. Click an angle or press 1 to 6 to enlarge it. Press 0 for the grid or Escape for orbit. Turn on Show cape to inspect the drape.
+Use [Model](https://solomon-mithra.github.io/omni-man-in-sanfrancisco/?view=body) → [Six views](https://solomon-mithra.github.io/omni-man-in-sanfrancisco/?view=sides) for a static orthographic inspection. Click an angle or press 1 to 6 to enlarge it. Press 0 for the grid or Escape for orbit. Turn on Show cape to inspect the drape.
 
 Model, Face and Fists support orbit and zoom. Flight cycles through flight poses. These inspection views are available through direct links only.
 
