@@ -1,0 +1,5 @@
+/index.html -diff linguist-generated=true
+/src/sfBuildings.json linguist-generated=true
+/src/sfData.json linguist-generated=true
+/src/sfTrees.json linguist-generated=true
+/src/bayHeights.json linguist-generated=true

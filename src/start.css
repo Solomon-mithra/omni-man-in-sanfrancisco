@@ -1,0 +1,103 @@
+/* Opening shot. The live city fills the frame behind the lettering. */
+#startScreen{display:none}
+body.opening #startScreen{
+  display:block;position:fixed;inset:0;z-index:4;isolation:isolate;overflow:hidden;
+  background:radial-gradient(ellipse at 35% 38%,transparent 46%,rgba(3,15,38,.18) 90%,rgba(4,18,40,.32)),
+    linear-gradient(270deg,rgba(4,23,47,.25),transparent 58%),
+    linear-gradient(0deg,rgba(4,18,39,.49),transparent 31%);
+}
+body.city header,body.opening #city,body.opening #wash,body.opening #impact{display:none}
+body.opening>canvas{filter:saturate(1.23) contrast(1.085);cursor:default}
+#titleArt{
+  position:absolute;right:5.5%;width:min(47vw,95vh);top:46%;transform:translateY(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:clamp(29px,6.6vh,82px);container-type:inline-size
+}
+#titleArt h1{
+  transform:rotate(-5deg);margin:0;width:100%;display:grid;gap:1.1cqw;color:white;
+  filter:drop-shadow(0 .9cqw 1.24cqw #05163355)
+}
+.gameLogo{width:100%;height:auto;display:block;overflow:visible;stroke:none;fill:none}
+.gameLocation{
+  display:flex;align-items:center;justify-content:center;gap:2.8cqw;line-height:1;
+  text-transform:uppercase;font-family:"Avenir Next",Arial,sans-serif;font-size:4cqw;
+  font-weight:900;letter-spacing:.159em;word-spacing:.12em;text-indent:.16em;white-space:nowrap;
+  text-shadow:0 .09em 0 #0b1f35,0 .04em .34em #031930;transform:skewX(-8deg)
+}
+.gameLocation::after,.gameLocation::before{
+  content:"";width:14%;height:.22em;background:#f42739;box-shadow:0 .07em .05em #05163055
+}
+#startGame{
+  position:relative;isolation:isolate;width:clamp(180px,43cqw,304px);height:clamp(55px,12cqw,86px);
+  background:#ee1b31;color:#fff;border-radius:2px;padding:0 0 0 .04em;
+  text-transform:uppercase;letter-spacing:.026em;display:flex;justify-content:center;align-items:center;
+  font:italic 1000 clamp(26px,6.5cqw,46px)/1 "Avenir Next Condensed","Arial Narrow",Impact,sans-serif;
+  transform:skewX(-12deg);border:3px solid #09182e;gap:.41em;
+  box-shadow:0 5px #07162b,0 9px 19px #071b3247,inset 0 2px #ff7072,inset 0 -4px #b90523;
+  transition:transform .16s ease,background-color .16s,box-shadow .16s;
+}
+#startGame span,#startGame svg{transform:skewX(12deg)}
+#startGame svg{height:.73em;width:.64em;fill:currentColor;stroke:none}
+#startGame:hover,#startGame:focus-visible{background:#ff3443;transform:skewX(-12deg) scale(1.045)}
+#startGame:focus-visible{outline:3px solid #fff;outline-offset:6px}
+#startGame:active{transform:skewX(-12deg) translateY(4px);box-shadow:0 1px #07162b,inset 0 3px #c60827}
+@media(max-aspect-ratio:6/5){
+  #titleArt{width:44vw;right:4%}
+}
+@media(max-aspect-ratio:4/5){
+  #titleArt{width:min(87vw,59vh);right:auto;left:50%;top:max(6%,env(safe-area-inset-top));transform:translateX(-50%);bottom:max(6.4%,env(safe-area-inset-bottom));justify-content:space-between;gap:16px}
+  #startGame{width:clamp(172px,54cqw,278px);height:clamp(52px,15cqw,74px);font-size:clamp(26px,8cqw,42px)}
+}
+@media(max-height:420px) and (min-aspect-ratio:4/5){
+  #startGame{height:45px;width:147px;font-size:23px}
+  #titleArt{gap:24px}
+}
+@media(prefers-reduced-motion:reduce){
+  #startGame{transition:none}
+}
+
+/* Keep flight instruments in the corners, with a single pause control. */
+#city{--glass:#09192de3;--side:max(20px,2.6vw);--edge:max(19px,env(safe-area-inset-top))}
+#meters,#telemetry,#pauseGame{
+  top:var(--edge);background:var(--glass);border:0;border-radius:2px;
+  box-shadow:0 2px 0 #051429ad;backdrop-filter:none
+}
+#meters{left:var(--side);border-left:4px solid #ff2539}
+#telemetry{right:calc(var(--side) + 55px);height:44px}
+#pauseGame{position:absolute;right:var(--side);width:44px;height:44px;display:grid;place-items:center;padding:0}
+#pauseGame svg{fill:white;stroke:none;height:24px;width:24px}
+#pauseGame:hover{background:#dd1730}
+#city #openMap{right:var(--side)}
+#openMap span{background:var(--glass);border-radius:2px}
+#city .keyrow,#mobile{color:white;background:var(--glass);box-shadow:0 3px 0 #06142996;border-radius:3px;padding:4px;gap:2px}
+#city .keyrow button,#mobile button{border-radius:2px}
+#city .keyrow button:hover,#mobile button:hover{background:#334762}
+#city .keyrow #wave{background:#d81932}
+#city .keyrow #wave:hover{background:#ff2641}
+#city kbd{border-radius:3px}
+#lesson,#navigation{text-shadow:0 1px 3px #071222,0 0 8px #03204d}
+#gameMenu{
+  width:min(340px,87vw);color:white;background:#081a30f5;border-radius:3px;padding:26px;
+  border-top:5px solid #f1263b;box-shadow:0 15px 50px #08111c60
+}
+#gameMenu::backdrop{background:#04142a88;backdrop-filter:blur(6px)}
+#gameMenu h2{font:italic 950 40px/1 "Avenir Next Condensed",Impact,sans-serif;text-transform:uppercase;text-align:center}
+#gameMenu button{float:none;display:block;width:100%;background:#1a314e;border-radius:2px;font-size:17px;padding:10px;margin-top:7px}
+#gameMenu #resume{background:#e21b32}
+#gameMenu button:hover,#gameMenu #resume:hover{background:white;color:#102238}
+@media(max-width:875px),(max-height:600px){
+  #city #openMap{top:calc(var(--edge) + 60px)}
+}
+@media(max-width:600px),(pointer:coarse){
+  #city{--side:max(10px,2vw);--edge:max(12px,env(safe-area-inset-top))}
+  #telemetry{right:calc(var(--side) + 45px);height:39px;gap:0;padding:4px 9px}
+  #pauseGame{width:39px;height:39px}
+  #meters{padding:5px 9px}
+  #city #openMap{top:calc(var(--edge) + 50px)}
+}
+@media(max-width:400px){
+  #city #stats{gap:6px;font-size:9px}
+  #city #meters{gap:6px;padding-inline:6px}
+  #city #tally{padding-right:6px}
+  #city #damage{font-size:17px;max-width:62px;overflow:hidden}
+  #city .keyrow button{padding-inline:6px}
+}

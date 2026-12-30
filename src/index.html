@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Fly as Omni-Man through San Francisco. Break through office towers, ram traffic and tear through the Golden Gate Bridge in this WebGL game.">
+<title>Omni-Man · San Francisco</title>
+<style>
+  body.loading{background:#102641}
+  body.loading>*{visibility:hidden}
+  #loading{display:none}
+  body.loading #loading{display:block;visibility:visible;position:fixed;inset:0;margin:auto;width:46px;height:46px;border:4px solid #ffffff45;border-top-color:#ff2539;border-radius:50%}
+  @media(prefers-reduced-motion:no-preference){#loading{animation:spin .8s linear infinite}}
+  @keyframes spin{to{transform:rotate(1turn)}}
+</style>
+</head><body class="loading">
+<div id="loading" role="status" aria-label="Loading San Francisco"></div>
+<main id="startScreen" aria-label="Start game">
+  <div id="titleArt">
+    <h1 aria-label="Omni-Man in San Francisco">
+      <svg aria-hidden="true" viewBox="0 0 794 170" class="gameLogo">
+        <defs>
+          <linearGradient id="enamel" x1="0" y1="0" x2="0" y2="1">
+            <stop stop-color="#FFF"/><stop offset=".61" stop-color="#FFF"/>
+            <stop offset=".615" stop-color="#E2EBF3"/><stop offset="1" stop-color="#F9FDFF"/>
+          </linearGradient>
+          <g id="letters" fill-rule="evenodd">
+            <path d="M0 24 22 0H81L101 21V115L80 138H21L0 116ZM36 35V104L40 109H61L65 104V34L61 29H41Z"/>
+            <path id="m" d="M111 0H150L169 60L189 0H227V138H194V68L176 118H162L144 68V138H111Z"/>
+            <path id="n" d="M237 0H270L303 71V0H336V138H302L270 69V138H237Z"/>
+            <path d="M346 0H382V138H346Z"/>
+            <path d="M392 56H444V83H392Z"/>
+            <use href="#m" x="343"/>
+            <path d="M571 138 599 0H646L674 138H638L634 113H609L605 138ZM613 86H630L622 35Z"/>
+            <use href="#n" x="441"/>
+          </g>
+        </defs>
+        <g transform="translate(31 7) skewX(-10)" stroke-linejoin="round">
+          <use href="#letters" y="11" x="-4" fill="#071628" stroke="#071628" stroke-width="12"/>
+          <use href="#letters" y="7" x="-2" fill="#bb1226" stroke="#09192e" stroke-width="4"/>
+          <use href="#letters" fill="url(#enamel)" stroke="#09192e" stroke-width="7" paint-order="stroke"/>
+        </g>
+      </svg>
+      <span class="gameLocation" aria-hidden="true">In San Francisco</span>
+    </h1>
+    <button id="startGame" type="button" aria-label="Play" disabled>
+      <svg viewBox="0 0 24 28" aria-hidden="true"><path d="M1 1 23 14 1 27Z"/></svg>
+      <span>Play</span>
+    </button>
+  </div>
+</main>
+<dialog id="gameMenu" aria-labelledby="pauseTitle">
+  <h2 id="pauseTitle">Paused</h2>
+  <button id="resume">Resume</button>
+  <button id="toTitle">Exit</button>
+</dialog>
+
+<div id="wash"></div><div id="impact"></div>
+<header>
+  <div class="wordmark"><i></i>Omni-Man</div>
+  <nav aria-label="Model views">
+    <button data-view="city" aria-pressed="true">San Francisco</button><button data-view="body">Model</button><button data-view="face">Face</button><button data-view="hand">Fists</button><button data-view="demo">Flight</button>
+  </nav>
+  <button id="help" aria-label="Controls" title="Controls">?</button>
+</header>
+<aside id="city" aria-label="City flight">
+  <button id="pauseGame" aria-label="Pause game" title="Pause (Esc)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+  </button>
+  <div id="meters"><div id="tally"><strong id="damage">0</strong><span>Damage</span></div>
+  <div id="stats">
+    <span><b id="buildingCount">0</b> Towers</span><span><b id="spanCount">0</b> Spans</span><span><b id="vehicleCount">0</b> Vehicles</span>
+  </div></div>
+  <div id="telemetry"><span id="velocity">0 km/h</span> <span id="altitude">10 m</span></div>
+  <button id="openMap" aria-label="Open San Francisco map" title="Open map (M)"><canvas id="radar" width="250" height="250"></canvas><span><kbd>M</kbd> <b id="place">Bay Bridge</b></span></button>
+  <div id="target" hidden></div>
+  <div id="hit"></div>
+  <div id="pilot">
+    <p id="lesson">Click a building to fly through it <span>·</span> Drag to steer</p>
+    <div class="keyrow">
+      <button data-ram="building"><kbd>B</kbd>Tower</button>
+      <button data-ram="bridge"><kbd>V</kbd>Bridge</button>
+      <button data-ram="transit"><kbd>T</kbd>Vehicle</button>
+      <button id="wave"><kbd>E</kbd>Shockwave</button>
+      <button id="restart" title="Reset city (R)" aria-label="Reset city"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7 M4 4v6h6"/></svg></button>
+    </div>
+    <div id="navigation"><span><b>W</b> Fly</span><span><b>A D</b> Turn</span><span><b>Shift</b> Boost</span><span><b>Space / C</b> Rise / dive</span><span><b>S</b> Brake</span></div>
+    <div id="mobile"><button data-hold="KeyW">Fly</button><button data-hold="ShiftLeft">Boost</button><button data-hold="Space">Rise</button><button data-hold="KeyC">Dive</button></div>
+  </div>
+</aside>
+<div id="modelTip">Drag to orbit <span>·</span> Scroll to zoom <span>·</span> Double-click to reset<button id="turntable">Six views</button></div>
+<div id="angles" hidden><span id="sides"><button id="entire">All six</button></span><button id="drape" aria-pressed="false">Show cape</button><button id="orbit">Orbit</button></div>
+<dialog id="atlas" aria-label="San Francisco map">
+  <form method="dialog"><button aria-label="Close map">×</button></form>
+  <h2>San Francisco</h2>
+  <p>Pick a landmark or click anywhere on the map to fly there.</p>
+  <div id="travel">
+    <div id="pins"><canvas width="1512" height="1512" id="chart"></canvas><i id="position"></i></div>
+    <div id="sites"></div>
+  </div>
+  <small>Streets and water from U.S. Census Bureau TIGER/Line 2024 · Buildings, parks and trees from DataSF · USGS terrain via Mapzen · USDA aerial photography</small>
+</dialog>
+<dialog id="controls"><form method="dialog"><button aria-label="Close controls">×</button></form>
+  <h2>Model controls</h2>
+  <dl><dt>Orbit / zoom</dt><dd>Drag / scroll</dd>
+    <dt>Reset angle</dt><dd>R</dd>
+    <dt>Toggle flight demo</dt><dd>P</dd>
+    <dt>Hide controls</dt><dd>H</dd></dl>
+  <h3>Manual flight</h3>
+  <p>Select Model, then hold W to fly, Shift to boost or F to lead with a fist. Bank with A / D, climb with Space, dive with C and brake with S.</p>
+</dialog>
+<script type="module" src="./main.ts"></script></body></html>

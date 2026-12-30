@@ -1,0 +1,130 @@
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;overflow:hidden;touch-action:none;background:#e2ebf1;color:#102136;font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;user-select:none}
+canvas{display:block;position:fixed;inset:0;cursor:grab}canvas:active{cursor:grabbing}
+#impact,#wash{position:fixed;inset:0;z-index:1;pointer-events:none}
+#impact{background:#fff6df;opacity:0}
+header,#modelTip{position:fixed;z-index:2}
+header{top:max(18px,env(safe-area-inset-top));left:3.1%;width:93.8%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.wordmark{font:1000 italic clamp(26px,3.15vw,43px)/1 "Avenir Next Condensed","Arial Narrow",Impact,sans-serif;text-transform:uppercase;letter-spacing:-.034em;display:flex;align-items:center;gap:.26em;white-space:nowrap;color:#112236}
+.wordmark i{width:.24em;height:.79em;background:#f43439;transform:skew(-19deg);box-shadow:-.2em 0 0 -.047em #f43439;margin-left:.15em}
+nav,#help{background:#fbfdffef;border:1px solid #ffffffa1;box-shadow:0 3px 16px #1628391f}
+nav{display:flex;padding:4px;border-radius:12px;gap:3px;margin-left:auto}
+button{appearance:none;cursor:pointer;font:inherit;font-weight:650;border:none;background:none;color:inherit;border-radius:8px;padding:9px 15px;transition:background .12s,color .12s}
+button:focus-visible,input:focus-visible{outline:3px solid #ef9b36;outline-offset:2px}
+button:hover{background:#dfe8ee}
+nav button[aria-pressed=true]{background:#182b43;color:white}
+#help{border-radius:50%;width:38px;height:38px;font-size:18px;padding:0;font-weight:780}
+svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linejoin:round;stroke-linecap:round}
+kbd{display:grid;place-items:center;font-size:12px;font-family:inherit;font-weight:730;padding:3px;min-width:25px;height:25px;border:1px solid #10233b2a;background:#ffffffd4;border-radius:6px;box-shadow:0 1px 0 #0e213b21}
+#modelTip{bottom:22px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#ffffffd6;padding:10px 14px;border-radius:9px;font-size:13px;color:#36475d}#modelTip span{padding:0 6px}
+dialog{border:none;border-radius:17px;background:white;color:#12253d;width:min(400px,94vw);padding:22px 25px;box-shadow:0 25px 70px #08152355;max-height:93vh;touch-action:auto}
+dialog::backdrop{background:#0b152e63}dialog button{float:right;font-size:23px;line-height:26px;padding:3px 7px}
+dialog h2{margin:0 0 20px}dialog h3{margin:20px 0 6px}dialog p{margin:0;line-height:1.55;color:#40576a}
+dl{display:grid;grid-template-columns:auto auto;gap:11px;font-size:14px}dd{margin:0;font-weight:650;text-align:right}
+body.clean header,body.clean #modelTip{display:none}
+@media(max-width:760px){
+ header{top:12px;gap:7px;left:2.6%;width:94.8%}.wordmark{font-size:23px}
+ nav button{font-size:12px;padding:9px 10px}
+}
+@media(max-width:610px){
+ .wordmark{display:none}nav{flex:1;gap:0}nav button{flex:auto;padding:9px 5px}#help{width:32px;height:32px}
+ #modelTip{font-size:11px;padding:9px}
+}
+@media(max-height:590px) and (min-width:611px){
+ header{top:5px}.wordmark{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+body:not(.city) #city,.city #modelTip,body.clean #city{display:none}
+body.city #wash{background:linear-gradient(#0c182f50,transparent 21%,transparent 59%,#07142791)}
+.city .wordmark{color:white;text-shadow:0 2px 3px #23365366}
+#city{position:fixed;z-index:2;inset:0;pointer-events:none;color:white;font-variant-numeric:tabular-nums}
+#city button{pointer-events:auto}
+#meters,#telemetry{position:absolute;top:max(82px,calc(env(safe-area-inset-top) + 62px));background:#0b1a31ce;border:1px solid #ecf4ff37;box-shadow:0 5px 20px #0c1f3826;backdrop-filter:blur(14px)}
+#meters{left:3.1%;border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:15px}
+#tally{display:grid;gap:1px;font-size:12px;padding-right:15px;border-right:1px solid #d1edff40;color:#c3d7e6}
+#damage{font:italic 850 27px/1 "Avenir Next Condensed",system-ui;color:white}
+#stats{display:flex;gap:14px;font-size:12px;color:#dce7f1}
+#stats b{display:block;font-weight:750;font-size:17px;margin-bottom:3px;color:white}
+#telemetry{right:3.1%;font-weight:600;display:flex;gap:11px;align-items:center;padding:9px 13px;border-radius:10px}
+#altitude{color:#ffdb89;border-left:1px solid #c6e1ec78;padding-left:12px}
+#pilot{position:absolute;bottom:max(25px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;white-space:nowrap}
+.keyrow,#mobile{display:flex;align-items:center;background:#f8fafef5;box-shadow:0 6px 31px #0b172f55;border-radius:14px;padding:5px;gap:3px;color:#142237}
+.keyrow button,#mobile button{display:flex;align-items:center;gap:8px;padding:9px 14px;min-height:42px}
+.keyrow #wave{background:#be2334;color:#fff}
+.keyrow #wave:hover{background:#dc2935}
+#city kbd{border:1px solid #ced9e2;background:#fff;color:#192b44}
+#lesson,#navigation{display:flex;align-items:center;font-size:13px;font-weight:540;gap:17px;text-shadow:0 1px 4px #08101f,0 0 12px #0d2335}
+#lesson{margin:0;font-size:15px;font-weight:650;transition:opacity .26s}
+.flying #lesson{opacity:0}
+#navigation b{font-weight:750;margin-right:3px}
+#hit{position:absolute;left:50%;top:22%;transform:translateX(-50%);font:italic 900 30px/1.12 'Avenir Next Condensed',system-ui;letter-spacing:-.022em;text-shadow:0 2px 2px #13213c,0 2px 14px #061829;white-space:nowrap}
+#target{position:absolute;width:48px;height:48px;transform:translate(-50%,-50%) rotate(45deg);border:2px solid #ffed8f;box-shadow:0 0 6px #ffc34f80,inset 0 0 4px #f79543;pointer-events:none}
+#mobile{display:none}
+@media(max-width:760px){
+ #meters,#telemetry{top:68px}
+ #meters{padding:8px 10px;gap:9px}#tally{padding-right:10px}#stats{gap:10px}
+ .keyrow button{padding:9px 11px}#pilot{bottom:16px}
+}
+@media(pointer:coarse),(max-width:600px){
+ #navigation,.keyrow kbd{display:none}
+ #mobile{display:flex;background:#0b1a31ca;color:white}
+ #mobile button:active{background:#fefefe33}
+ #pilot{gap:8px}#lesson{font-size:12px;gap:6px}
+ #meters{left:2.5%;gap:8px}#telemetry{right:2.5%;font-size:11px;display:grid;gap:3px;text-align:right}
+ #stats,#tally{font-size:10px}#altitude{padding:0;border:0}
+ #damage{font-size:21px}#stats b{font-size:14px}
+ .keyrow{gap:0;padding:4px}.keyrow button{font-size:13px;min-height:40px;padding:9px}
+}
+#city #openMap{position:absolute;right:3.1%;bottom:29px;padding:0;display:grid;justify-items:center;color:white;text-shadow:0 2px 3px #101d34;gap:7px}
+#openMap:hover{background:transparent}
+#radar,#chart{position:static;cursor:pointer;width:100%;aspect-ratio:1}
+#radar{width:130px;border-radius:50%;border:3px solid #fffc;box-shadow:0 3px 10px #0c223878}
+#openMap:hover canvas{border-color:#ffce52}
+#openMap span{display:flex;gap:7px;align-items:center;background:#0c2035bd;padding:4px 8px 4px 4px;border-radius:8px;font-size:13px}
+#openMap span kbd{text-shadow:none;height:21px;min-width:21px}
+#atlas{width:min(780px,94vw,calc(93vh + 30px));padding:20px;background:#101f36;color:#fff}
+#atlas h2{margin:0 0 3px;font:900 italic 30px/1.17 'Avenir Next Condensed',system-ui}
+#atlas p,#atlas small{color:#c4d4e6}
+#atlas small{display:block;font-size:11px;line-height:1.45}
+#atlas form button:hover,#sites button:hover{background:#344b67}
+#travel{display:grid;grid-template-columns:1fr 187px;gap:16px;margin:14px 0}
+#pins{position:relative;border-radius:12px;overflow:hidden;align-self:center}
+#pins button,#position{position:absolute;transform:translate(-50%,-50%);border-radius:50%;border:2px solid #fffb;background:#ad1734;box-shadow:0 2px 6px #08142a66;width:26px;height:26px;padding:0;font-size:13px;font-weight:800}
+#position{width:13px;height:13px;pointer-events:none;background:#ffb632;border:2px solid white;transform:translate(-50%, -50%);box-shadow:0 0 0 6px #ffd35363}
+#pins button:hover{background:#e41a3a;z-index:1}
+#sites{display:flex;flex-direction:column;justify-content:center;gap:4px}
+#sites button{display:flex;align-items:center;gap:9px;padding:9px;font-size:14px;background:#1b304b}
+#sites kbd{color:#1b304b}
+@media(max-width:875px),(max-height:600px){
+ #city #openMap{top:130px;bottom:auto}#radar{width:82px}
+ #openMap span{font-size:11px}
+ #hit{font-size:23px;top:31%}
+}
+@media(max-width:640px){
+ #travel{grid-template-columns:1fr;gap:10px}#sites{display:grid;grid-template-columns:1fr 1fr}
+ #sites button{font-size:12px;padding:3px 7px}
+ #city #openMap{top:123px}#openMap span{padding:4px 6px}#openMap span kbd{display:none}
+ #atlas{padding:12px}#atlas p{font-size:12px}#pins button{width:21px;height:21px;font-size:12px}
+ #radar{width:62px}
+ nav button{padding:9px 4px;font-size:11px}
+ #lesson{font-size:11px;white-space:normal;max-width:90vw;text-align:center}
+ .keyrow button{padding-inline:7px}
+}
+#angles{position:fixed;bottom:max(15px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:3;white-space:nowrap;padding:4px;box-shadow:0 3px 16px #1628391a;background:#fbfdfff5;border-radius:12px;font-size:13px}
+#sides{display:inline-flex;align-items:center}
+#angles button{padding:10px 11px}
+#angles button[aria-pressed=true],#turntable{background:#182b43;color:white}
+#angles #drape{margin-left:6px;background:#ac1f34;color:white}
+#turntable{display:none;margin-left:13px;padding:6px 10px}
+body.model #turntable{display:inline-block}
+body.sheet #modelTip{display:none}
+@media(max-width:640px){
+  #angles{width:max-content;max-width:98vw;text-align:center;white-space:normal;font-size:12px}
+  #sides{display:flex;justify-content:center}
+  #angles button{padding:8px 6px}
+  #modelTip:has(#turntable){white-space:normal;text-align:center;width:max-content;max-width:95vw}
+}
+#angleNames:not([hidden]){display:grid;position:fixed;inset:0;z-index:2;pointer-events:none}
+#angleNames span{padding:8px 0 0 14px;color:#4a6076;font:600 11px/1.2 -apple-system,system-ui;letter-spacing:.08em;text-transform:uppercase}
+#sides button[aria-pressed=true]:hover{background:#182b43}
+@media(max-width:640px){#angleNames span{font-size:9px;padding:5px 0 0 8px}}
